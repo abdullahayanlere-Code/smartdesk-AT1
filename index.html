@@ -1,0 +1,3388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartDesk AT1 — Automated IT Help &amp; Support Desk</title>
+  <link id="faviconSvg" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%20fill%3D%22none%22%3E%0A%20%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23000000%22/%3E%0A%20%20%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2225%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%222.2%22%20stroke-dasharray%3D%226%204%22/%3E%0A%20%20%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2219.5%22%20stroke%3D%22%233B82F6%22%20stroke-width%3D%222%22/%3E%0A%20%20%3Ccircle%20cx%3D%2232%22%20cy%3D%227%22%20r%3D%223%22%20fill%3D%22%233B82F6%22/%3E%0A%20%20%3Ccircle%20cx%3D%2254%22%20cy%3D%2221%22%20r%3D%222.8%22%20fill%3D%22%23FFFFFF%22/%3E%0A%20%20%3Ccircle%20cx%3D%2254%22%20cy%3D%2243%22%20r%3D%223%22%20fill%3D%22%233B82F6%22/%3E%0A%20%20%3Ccircle%20cx%3D%2232%22%20cy%3D%2257%22%20r%3D%223%22%20fill%3D%22%23FFFFFF%22/%3E%0A%20%20%3Ccircle%20cx%3D%2212%22%20cy%3D%2246%22%20r%3D%222.8%22%20fill%3D%22%233B82F6%22/%3E%0A%20%20%3Crect%20x%3D%2219%22%20y%3D%2222%22%20width%3D%2226%22%20height%3D%2217%22%20rx%3D%223%22%20fill%3D%22%2309090B%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%222.4%22/%3E%0A%20%20%3Cpath%20d%3D%22M26%2044H38%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3Cpath%20d%3D%22M32%2039V44%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%222.4%22/%3E%0A%20%20%3Cpath%20d%3D%22M34%2024.5L27.5%2031.5H32.5L30.5%2036.5L37%2029.5H32L34%2024.5Z%22%20fill%3D%22%233B82F6%22/%3E%0A%3C/svg%3E" />
+  <link id="faviconPng" rel="alternate icon" type="image/png" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%20fill%3D%22none%22%3E%0A%20%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23000000%22/%3E%0A%20%20%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2225%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%222.2%22%20stroke-dasharray%3D%226%204%22/%3E%0A%20%20%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2219.5%22%20stroke%3D%22%233B82F6%22%20stroke-width%3D%222%22/%3E%0A%20%20%3Ccircle%20cx%3D%2232%22%20cy%3D%227%22%20r%3D%223%22%20fill%3D%22%233B82F6%22/%3E%0A%20%20%3Ccircle%20cx%3D%2254%22%20cy%3D%2221%22%20r%3D%222.8%22%20fill%3D%22%23FFFFFF%22/%3E%0A%20%20%3Ccircle%20cx%3D%2254%22%20cy%3D%2243%22%20r%3D%223%22%20fill%3D%22%233B82F6%22/%3E%0A%20%20%3Ccircle%20cx%3D%2232%22%20cy%3D%2257%22%20r%3D%223%22%20fill%3D%22%23FFFFFF%22/%3E%0A%20%20%3Ccircle%20cx%3D%2212%22%20cy%3D%2246%22%20r%3D%222.8%22%20fill%3D%22%233B82F6%22/%3E%0A%20%20%3Crect%20x%3D%2219%22%20y%3D%2222%22%20width%3D%2226%22%20height%3D%2217%22%20rx%3D%223%22%20fill%3D%22%2309090B%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%222.4%22/%3E%0A%20%20%3Cpath%20d%3D%22M26%2044H38%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3Cpath%20d%3D%22M32%2039V44%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%222.4%22/%3E%0A%20%20%3Cpath%20d%3D%22M34%2024.5L27.5%2031.5H32.5L30.5%2036.5L37%2029.5H32L34%2024.5Z%22%20fill%3D%22%233B82F6%22/%3E%0A%3C/svg%3E" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%20fill%3D%22none%22%3E%0A%20%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23000000%22/%3E%0A%20%20%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2225%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%222.2%22%20stroke-dasharray%3D%226%204%22/%3E%0A%20%20%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2219.5%22%20stroke%3D%22%233B82F6%22%20stroke-width%3D%222%22/%3E%0A%20%20%3Ccircle%20cx%3D%2232%22%20cy%3D%227%22%20r%3D%223%22%20fill%3D%22%233B82F6%22/%3E%0A%20%20%3Ccircle%20cx%3D%2254%22%20cy%3D%2221%22%20r%3D%222.8%22%20fill%3D%22%23FFFFFF%22/%3E%0A%20%20%3Ccircle%20cx%3D%2254%22%20cy%3D%2243%22%20r%3D%223%22%20fill%3D%22%233B82F6%22/%3E%0A%20%20%3Ccircle%20cx%3D%2232%22%20cy%3D%2257%22%20r%3D%223%22%20fill%3D%22%23FFFFFF%22/%3E%0A%20%20%3Ccircle%20cx%3D%2212%22%20cy%3D%2246%22%20r%3D%222.8%22%20fill%3D%22%233B82F6%22/%3E%0A%20%20%3Crect%20x%3D%2219%22%20y%3D%2222%22%20width%3D%2226%22%20height%3D%2217%22%20rx%3D%223%22%20fill%3D%22%2309090B%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%222.4%22/%3E%0A%20%20%3Cpath%20d%3D%22M26%2044H38%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3Cpath%20d%3D%22M32%2039V44%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%222.4%22/%3E%0A%20%20%3Cpath%20d%3D%22M34%2024.5L27.5%2031.5H32.5L30.5%2036.5L37%2029.5H32L34%2024.5Z%22%20fill%3D%22%233B82F6%22/%3E%0A%3C/svg%3E" />
+  <!-- Clean geometric display + UI body + monospace typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --black: #000000;
+      --obsidian: #09090b;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-400: #94a3b8;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --blue: #2563eb;
+      --blue-hover: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --blue-border: #bfdbfe;
+      --font-display: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --radius-xl: 16px;
+      --radius-lg: 12px;
+      --radius-md: 8px;
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.06);
+      --header-offset: 66px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      /* Ambient mesh glow visible directly through the frosted translucent header even before scrolling */
+      background-image:
+        radial-gradient(ellipse 55% 240px at 12% 0%, rgba(37, 99, 235, 0.16) 0%, rgba(37, 99, 235, 0) 75%),
+        radial-gradient(ellipse 45% 220px at 88% 0%, rgba(59, 130, 246, 0.13) 0%, rgba(59, 130, 246, 0) 75%);
+      background-repeat: no-repeat;
+      color: var(--slate-900);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-top: var(--header-offset);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    h1, h2, h3, .brand-wordmark, .welcome-title, .page-title, .chat-header-title, .intro-title {
+      font-family: var(--font-display);
+    }
+
+    /* =========================================================
+       FIXED FROSTED TRANSLUCENT GLASS HEADER (ZERO LAYOUT SHIFT)
+       ========================================================= */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      min-height: 66px;
+      z-index: 1000;
+      /* Frosted translucent white glass even before scrolling */
+      background-color: rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      color: var(--black);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 2px 14px rgba(15, 23, 42, 0.03);
+      padding: 0.6rem 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      /* GPU-composited layer prevents any flicker or scroll glitch */
+      transform: translateZ(0);
+      will-change: background-color, box-shadow, border-color;
+      /* NEVER animate height/padding on scroll so layout stays 100% locked */
+      transition:
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+    }
+
+    /* Deeper glass translucency while content scrolls underneath */
+    .topbar.scrolled {
+      background-color: rgba(255, 255, 255, 0.48);
+      backdrop-filter: blur(22px) saturate(200%);
+      -webkit-backdrop-filter: blur(22px) saturate(200%);
+      border-bottom-color: rgba(37, 99, 235, 0.22);
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.09);
+    }
+
+    .topbar:hover {
+      background-color: rgba(255, 255, 255, 0.82);
+    }
+
+    /* Interactive Scroll Progress Line */
+    .scroll-progress-track {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 2px;
+      background: rgba(15, 23, 42, 0.05);
+      pointer-events: none;
+    }
+
+    .scroll-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb 0%, #3b82f6 65%, #60a5fa 100%);
+      transform-origin: left center;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      min-width: 0;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 0.78rem;
+      text-decoration: none;
+      color: var(--black);
+      min-width: 0;
+      transition: opacity 0.18s ease;
+    }
+
+    .brand-lockup:hover {
+      opacity: 0.86;
+    }
+
+    .brand-logo-svg {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+    }
+
+    .brand-text-group {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .brand-wordmark {
+      font-size: 1.24rem;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      color: var(--black);
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .brand-pill {
+      background: var(--blue);
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-size: 0.67rem;
+      font-weight: 800;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+
+    .brand-tagline {
+      font-size: 0.63rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--slate-600);
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      flex-shrink: 0;
+    }
+
+    /* Translucent Frosted Role Switcher Pill */
+    .role-switcher {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.06);
+      border: 1px solid rgba(15, 23, 42, 0.10);
+      border-radius: 999px;
+      padding: 0.22rem;
+      gap: 0.2rem;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .role-switcher:hover {
+      background: rgba(15, 23, 42, 0.09);
+      border-color: rgba(15, 23, 42, 0.16);
+    }
+
+    .role-label-prefix {
+      font-size: 0.67rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--slate-600);
+      padding: 0 0.45rem 0 0.65rem;
+    }
+
+    .role-opt {
+      border: none;
+      background: transparent;
+      color: var(--slate-800);
+      font-family: var(--font-display);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      white-space: nowrap;
+    }
+
+    .role-opt:hover:not(.active) {
+      color: var(--black);
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    .role-opt.active {
+      background: var(--blue);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+    }
+
+    .role-opt.tech.active {
+      background: var(--black);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    .top-cta-btn {
+      background: var(--black);
+      color: #ffffff;
+      border: 1px solid var(--black);
+      border-radius: 999px;
+      padding: 0.46rem 1.05rem;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    .top-cta-btn:hover {
+      background: var(--blue);
+      border-color: var(--blue);
+    }
+
+    /* Tablet & Mobile Topbar Layout */
+    @media (max-width: 820px) {
+      .topbar {
+        padding: 0.65rem 1rem;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+      }
+      .topbar-left {
+        flex: 1 1 auto;
+      }
+      .brand-logo-svg {
+        width: 34px;
+        height: 34px;
+      }
+      .brand-wordmark {
+        font-size: 1.14rem;
+      }
+      .brand-tagline {
+        display: none;
+      }
+      .topbar-right {
+        width: 100%;
+        order: 3;
+        justify-content: space-between;
+      }
+      .role-switcher {
+        flex: 1;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        width: 100%;
+      }
+      .role-label-prefix {
+        display: none;
+      }
+      .role-opt {
+        width: 100%;
+        padding: 0.42rem 0.5rem;
+        font-size: 0.77rem;
+      }
+      .top-cta-btn {
+        padding: 0.42rem 0.85rem;
+        font-size: 0.76rem;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .topbar {
+        padding: 0.6rem 0.75rem;
+      }
+      .brand-wordmark {
+        font-size: 1.04rem;
+      }
+      .top-cta-btn {
+        padding: 0.4rem 0.72rem;
+        font-size: 0.72rem;
+      }
+    }
+
+    /* Elevated Technician Authority Banner */
+    .tech-auth-bar {
+      display: none;
+      background: var(--obsidian);
+      color: #e2e8f0;
+      border-bottom: 1px solid #1e293b;
+      padding: 0.55rem 1.75rem;
+      font-size: 0.79rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .tech-auth-bar.visible {
+      display: flex;
+    }
+
+    .tech-auth-left {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .tech-auth-badge {
+      background: var(--blue);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.14rem 0.5rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .tech-exit-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #f8fafc;
+      border-radius: 999px;
+      padding: 0.28rem 0.8rem;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .tech-exit-btn:hover {
+      background: #ffffff;
+      color: var(--black);
+      border-color: #ffffff;
+    }
+
+    @media (max-width: 820px) {
+      .tech-auth-bar {
+        padding: 0.55rem 1rem;
+        font-size: 0.75rem;
+      }
+    }
+
+    /* =========================================================
+       APP SHELL: LEFT RAIL + FULL-WIDTH FLUID WORKSPACE
+       ========================================================= */
+    .app-shell {
+      display: flex;
+      flex: 1;
+      min-height: calc(100vh - var(--header-offset));
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .left-rail {
+      width: 232px;
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border);
+      padding: 1.35rem 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      flex-shrink: 0;
+    }
+
+    .rail-caption {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--slate-500);
+      padding: 0 0.7rem 0.45rem;
+    }
+
+    .rail-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 0.65rem 0.5rem;
+    }
+
+    .tech-rail-group {
+      display: none;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .tech-rail-group.unlocked {
+      display: flex;
+    }
+
+    .rail-locked-note {
+      margin-top: auto;
+      padding: 0.8rem 0.85rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      font-size: 0.76rem;
+      color: var(--slate-600);
+      line-height: 1.45;
+    }
+
+    .rail-locked-note button {
+      margin-top: 0.45rem;
+      background: var(--black);
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 0.36rem 0.65rem;
+      font-family: var(--font-display);
+      font-size: 0.73rem;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .rail-locked-note button:hover {
+      background: var(--blue);
+    }
+
+    .rail-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.55rem;
+      padding: 0.68rem 0.8rem;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--slate-600);
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .rail-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--black);
+    }
+
+    .rail-btn.active {
+      background: var(--blue-soft);
+      color: var(--blue);
+      border-color: var(--blue-border);
+      font-weight: 700;
+    }
+
+    .rail-btn-left {
+      display: flex;
+      align-items: center;
+      gap: 0.52rem;
+    }
+
+    .rail-count {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.1rem 0.48rem;
+      border-radius: 999px;
+      background: var(--black);
+      color: #ffffff;
+    }
+
+    .rail-btn.active .rail-count {
+      background: var(--blue);
+    }
+
+    /* Mobile Sub-Navigation Bar */
+    @media (max-width: 860px) {
+      .app-shell {
+        flex-direction: column;
+      }
+      .left-rail {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 0.65rem 0.85rem;
+        gap: 0.45rem;
+      }
+      .rail-caption, .rail-divider, .rail-locked-note {
+        display: none !important;
+      }
+      .tech-rail-group.unlocked {
+        display: contents;
+      }
+      .rail-btn {
+        flex: 1 1 calc(50% - 0.45rem);
+        min-width: 135px;
+        justify-content: center;
+        padding: 0.58rem 0.65rem;
+        font-size: 0.81rem;
+        border-color: var(--border);
+        background: var(--bg-page);
+      }
+      .rail-btn.active {
+        background: var(--blue-soft);
+        border-color: var(--blue);
+      }
+    }
+
+    /* =========================================================
+       FULL-WIDTH MAIN CANVAS
+       ========================================================= */
+    .main-canvas {
+      flex: 1;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      padding: 1.35rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (max-width: 640px) {
+      .main-canvas {
+        padding: 0.9rem 0.75rem 1.25rem;
+      }
+    }
+
+    .view-panel {
+      display: none;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    .view-panel.active {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      width: 100%;
+    }
+
+    /* =========================================================
+       VIEW 0: QUICK PLATFORM INTRO & SECTION OVERVIEW (WITH FADE-IN)
+       ========================================================= */
+    @keyframes introFadeInUp {
+      0% {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .intro-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 1.45rem;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .intro-wrapper.animate-fade .intro-hero-banner {
+      opacity: 0;
+      animation: introFadeInUp 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
+    }
+
+    .intro-wrapper.animate-fade .audience-grid {
+      opacity: 0;
+      animation: introFadeInUp 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.45s forwards;
+    }
+
+    .intro-wrapper.animate-fade .directory-block {
+      opacity: 0;
+      animation: introFadeInUp 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.75s forwards;
+    }
+
+    .intro-wrapper.animate-fade .roadmap-block {
+      opacity: 0;
+      animation: introFadeInUp 1.05s cubic-bezier(0.16, 1, 0.3, 1) 1.05s forwards;
+    }
+
+    .intro-hero-banner {
+      background: var(--black);
+      color: #ffffff;
+      border-radius: var(--radius-xl);
+      padding: 2.35rem 2.5rem;
+      border: 1px solid #1e293b;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .intro-hero-banner::after {
+      content: "";
+      position: absolute;
+      top: -80px;
+      right: -80px;
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.28) 0%, rgba(0, 0, 0, 0) 70%);
+      pointer-events: none;
+    }
+
+    @media (max-width: 640px) {
+      .intro-hero-banner {
+        padding: 1.45rem 1.2rem;
+        border-radius: 14px;
+        gap: 0.95rem;
+      }
+    }
+
+    .intro-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      align-self: flex-start;
+      background: rgba(37, 99, 235, 0.18);
+      border: 1px solid rgba(59, 130, 246, 0.45);
+      color: #93c5fd;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.28rem 0.78rem;
+      border-radius: 999px;
+      max-width: 100%;
+    }
+
+    .intro-title {
+      font-size: 2.15rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.16;
+      color: #ffffff;
+      max-width: 860px;
+      overflow-wrap: break-word;
+    }
+
+    .intro-title span {
+      color: #60a5fa;
+    }
+
+    @media (max-width: 640px) {
+      .intro-title {
+        font-size: 1.5rem;
+        line-height: 1.22;
+      }
+    }
+
+    .intro-lead {
+      font-size: 1rem;
+      color: #cbd5e1;
+      max-width: 880px;
+      line-height: 1.62;
+    }
+
+    @media (max-width: 640px) {
+      .intro-lead {
+        font-size: 0.91rem;
+        line-height: 1.58;
+      }
+    }
+
+    .intro-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.35rem;
+      width: 100%;
+    }
+
+    .btn-intro-primary {
+      background: var(--blue);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 0.8rem 1.35rem;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .btn-intro-primary:hover {
+      background: var(--blue-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-intro-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 0.8rem 1.3rem;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-intro-secondary:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: #64748b;
+    }
+
+    @media (max-width: 640px) {
+      .btn-intro-primary, .btn-intro-secondary {
+        width: 100%;
+        text-align: center;
+        padding: 0.78rem 1rem;
+        font-size: 0.86rem;
+      }
+    }
+
+    /* Audience Split Grid */
+    .audience-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.35rem;
+      width: 100%;
+    }
+
+    @media (max-width: 860px) {
+      .audience-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+    }
+
+    .audience-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 1.65rem;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      min-width: 0;
+    }
+
+    @media (max-width: 640px) {
+      .audience-card {
+        padding: 1.25rem 1.1rem;
+      }
+    }
+
+    .audience-card.highlight-blue {
+      border-top: 4px solid var(--blue);
+    }
+
+    .audience-card.highlight-black {
+      border-top: 4px solid var(--black);
+    }
+
+    .audience-badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.24rem 0.65rem;
+      border-radius: 6px;
+    }
+
+    .audience-badge.blue {
+      background: var(--blue-soft);
+      color: var(--blue);
+      border: 1px solid var(--blue-border);
+    }
+
+    .audience-badge.black {
+      background: var(--black);
+      color: #ffffff;
+    }
+
+    .audience-title {
+      font-size: 1.16rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--black);
+    }
+
+    .audience-desc {
+      font-size: 0.89rem;
+      color: var(--slate-600);
+    }
+
+    .audience-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-top: 0.2rem;
+    }
+
+    .audience-points li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: 0.86rem;
+      color: var(--slate-800);
+    }
+
+    .check-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-weight: 800;
+      font-size: 0.72rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .check-dot.dark {
+      background: var(--black);
+      color: #ffffff;
+    }
+
+    /* Section Directory Cards */
+    .directory-block, .roadmap-block {
+      display: flex;
+      flex-direction: column;
+      gap: 1.05rem;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .directory-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 0.2rem;
+    }
+
+    .directory-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--black);
+    }
+
+    .directory-sub {
+      font-size: 0.83rem;
+      color: var(--slate-500);
+    }
+
+    .section-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.15rem;
+      width: 100%;
+    }
+
+    @media (max-width: 960px) {
+      .section-cards-grid {
+        grid-template-columns: 1fr;
+        gap: 0.9rem;
+      }
+    }
+
+    .sec-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 1.4rem;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      cursor: pointer;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+      min-width: 0;
+    }
+
+    @media (max-width: 640px) {
+      .sec-card {
+        padding: 1.15rem;
+      }
+    }
+
+    .sec-card:hover {
+      border-color: var(--blue);
+      box-shadow: var(--shadow-sm);
+      transform: translateY(-2px);
+    }
+
+    .sec-card-top {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .sec-card-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sec-card-icon.dark {
+      background: var(--black);
+      color: #ffffff;
+    }
+
+    .sec-card-role {
+      font-size: 0.69rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--blue);
+    }
+
+    .sec-card-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--black);
+      letter-spacing: -0.02em;
+    }
+
+    .sec-card-desc {
+      font-size: 0.85rem;
+      color: var(--slate-600);
+      line-height: 1.5;
+    }
+
+    .sec-card-link {
+      font-family: var(--font-display);
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--blue);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    /* Phase 2 Future Roadmap Strip */
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.95rem;
+      width: 100%;
+    }
+
+    @media (max-width: 980px) {
+      .roadmap-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .roadmap-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .roadmap-card {
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 1.1rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.38rem;
+      min-width: 0;
+    }
+
+    .roadmap-phase {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--blue);
+      letter-spacing: 0.04em;
+    }
+
+    .roadmap-title {
+      font-family: var(--font-display);
+      font-size: 0.93rem;
+      font-weight: 700;
+      color: var(--black);
+    }
+
+    .roadmap-desc {
+      font-size: 0.8rem;
+      color: var(--slate-600);
+      line-height: 1.45;
+    }
+
+    /* =========================================================
+       VIEW 1: SPREAD-OUT FULL-WIDTH EMPLOYEE SUPPORT CHAT
+       ========================================================= */
+    .chat-shell {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      width: 100%;
+      min-height: calc(100vh - 120px);
+      overflow: hidden;
+    }
+
+    .chat-header {
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      background: var(--bg-surface);
+      width: 100%;
+    }
+
+    @media (max-width: 640px) {
+      .chat-header {
+        padding: 0.85rem 1rem;
+      }
+    }
+
+    .chat-header-title {
+      font-size: 1.04rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--black);
+    }
+
+    .chat-header-sub {
+      font-size: 0.8rem;
+      color: var(--slate-500);
+    }
+
+    .chat-header-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    @media (max-width: 640px) {
+      .chat-header-actions {
+        width: 100%;
+      }
+    }
+
+    /* Track My Ticket Lookup Bar */
+    .track-bar {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-page);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 0.22rem 0.25rem 0.22rem 0.85rem;
+      gap: 0.4rem;
+    }
+
+    @media (max-width: 640px) {
+      .track-bar {
+        flex: 1 1 100%;
+        justify-content: space-between;
+      }
+    }
+
+    .track-input {
+      border: none;
+      background: transparent;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--black);
+      width: 145px;
+      min-width: 0;
+      flex: 1;
+      outline: none;
+    }
+
+    .track-input::placeholder {
+      font-family: var(--font-sans);
+      color: var(--slate-400);
+    }
+
+    .track-btn {
+      background: var(--black);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 0.32rem 0.8rem;
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .track-btn:hover {
+      background: var(--blue);
+    }
+
+    .track-result-banner {
+      display: none;
+      padding: 0.75rem 1.5rem;
+      background: var(--blue-soft);
+      border-bottom: 1px solid var(--blue-border);
+      font-size: 0.83rem;
+      color: var(--slate-900);
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 640px) {
+      .track-result-banner {
+        padding: 0.7rem 1rem;
+      }
+    }
+
+    .track-result-banner.open {
+      display: flex;
+    }
+
+    .track-close-btn {
+      background: transparent;
+      border: 1px solid var(--blue-border);
+      color: var(--blue);
+      border-radius: 6px;
+      padding: 0.22rem 0.55rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-clear-chat {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--slate-800);
+      font-family: var(--font-sans);
+      font-size: 0.77rem;
+      font-weight: 600;
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-clear-chat:hover {
+      border-color: var(--black);
+      background: #e2e8f0;
+    }
+
+    @media (max-width: 640px) {
+      .btn-clear-chat {
+        flex: 1;
+        text-align: center;
+      }
+    }
+
+    /* Full-Width Stream Area */
+    .chat-stream {
+      flex: 1;
+      width: 100%;
+      padding: 1.65rem 1.75rem 1.4rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      background: var(--bg-page);
+    }
+
+    @media (max-width: 640px) {
+      .chat-stream {
+        padding: 1rem 0.85rem;
+      }
+    }
+
+    /* Wide, Spread-Out Welcome Hero Inside Chat */
+    .welcome-hero {
+      width: 100%;
+      max-width: 1180px;
+      margin: auto;
+      text-align: center;
+      padding: 1rem 0;
+    }
+
+    .welcome-badge {
+      display: inline-block;
+      background: var(--blue-soft);
+      color: var(--blue);
+      border: 1px solid var(--blue-border);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.26rem 0.82rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+
+    .welcome-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.2;
+      color: var(--black);
+      margin-bottom: 0.5rem;
+    }
+
+    @media (max-width: 640px) {
+      .welcome-title {
+        font-size: 1.38rem;
+      }
+    }
+
+    .welcome-desc {
+      font-size: 0.93rem;
+      color: var(--slate-600);
+      margin-bottom: 1.6rem;
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    @media (max-width: 640px) {
+      .welcome-desc {
+        font-size: 0.86rem;
+        margin-bottom: 1.25rem;
+      }
+    }
+
+    .prompt-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      width: 100%;
+      text-align: left;
+    }
+
+    @media (max-width: 820px) {
+      .prompt-cards {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+      }
+    }
+
+    .prompt-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.1rem 1.2rem;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      text-align: left;
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .prompt-card:hover {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .prompt-card-tag {
+      font-size: 0.69rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--blue);
+      margin-bottom: 0.35rem;
+    }
+
+    .prompt-card-title {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 0.28rem;
+      line-height: 1.35;
+    }
+
+    .prompt-card-sub {
+      font-size: 0.79rem;
+      color: var(--slate-500);
+      line-height: 1.45;
+    }
+
+    /* Full-Width Chat Message Rows */
+    .msg-row {
+      display: flex;
+      gap: 0.75rem;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .msg-row.user {
+      align-self: flex-end;
+      flex-direction: row-reverse;
+    }
+
+    .msg-row.assistant {
+      align-self: flex-start;
+    }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    @media (max-width: 480px) {
+      .avatar {
+        width: 28px;
+        height: 28px;
+        font-size: 0.66rem;
+        border-radius: 8px;
+      }
+    }
+
+    .avatar.user-av {
+      background: var(--black);
+      color: #ffffff;
+    }
+
+    .avatar.bot-av {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    .msg-content {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .msg-row.user .msg-content {
+      align-items: flex-end;
+    }
+
+    .msg-sender {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--slate-500);
+      padding: 0 0.2rem;
+    }
+
+    .user-bubble {
+      background: var(--black);
+      color: #ffffff;
+      padding: 0.85rem 1.15rem;
+      border-radius: 14px 14px 4px 14px;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      max-width: 75%;
+      box-shadow: var(--shadow-xs);
+      overflow-wrap: break-word;
+    }
+
+    .user-diag-pill {
+      display: inline-block;
+      margin-top: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      background: rgba(59, 130, 246, 0.22);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      padding: 0.16rem 0.5rem;
+      border-radius: 5px;
+    }
+
+    @media (max-width: 640px) {
+      .user-bubble {
+        max-width: 92%;
+        font-size: 0.88rem;
+        padding: 0.75rem 0.95rem;
+      }
+    }
+
+    /* Full-Width Assistant Response Card */
+    .bot-bubble {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 4px 14px 14px 14px;
+      padding: 1.25rem 1.4rem;
+      box-shadow: var(--shadow-xs);
+      width: 100%;
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
+
+    @media (max-width: 640px) {
+      .bot-bubble {
+        padding: 1rem 0.95rem;
+      }
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.42rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.22rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .tag-id {
+      background: var(--black);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+    }
+
+    .tag-blue {
+      background: var(--blue-soft);
+      color: var(--blue);
+      border: 1px solid var(--blue-border);
+    }
+
+    .tag-black {
+      background: var(--black);
+      color: #ffffff;
+    }
+
+    .tag-outline {
+      background: var(--bg-surface);
+      color: var(--slate-800);
+      border: 1px solid var(--border-strong);
+    }
+
+    .bot-lead {
+      font-size: 0.92rem;
+      color: var(--slate-900);
+      margin-bottom: 0.95rem;
+    }
+
+    .step-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-bottom: 1.05rem;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.72rem;
+      padding: 0.75rem 0.92rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-page);
+      font-size: 0.88rem;
+      color: var(--slate-900);
+    }
+
+    .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .status-strip {
+      padding: 0.8rem 1rem;
+      border-radius: var(--radius-md);
+      font-size: 0.86rem;
+      margin-bottom: 0.9rem;
+      border: 1px solid;
+    }
+
+    .status-strip.blue {
+      background: var(--blue-soft);
+      border-color: var(--blue-border);
+      color: #1e3a8a;
+    }
+
+    .status-strip.dark {
+      background: var(--black);
+      border-color: var(--black);
+      color: #ffffff;
+    }
+
+    .chat-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+    }
+
+    .btn-action-blue {
+      background: var(--blue);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 0.62rem 1.05rem;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-action-blue:hover:not(:disabled) {
+      background: var(--blue-hover);
+    }
+
+    .btn-action-dark {
+      background: var(--bg-surface);
+      color: var(--black);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 0.62rem 1.05rem;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-action-dark:hover:not(:disabled) {
+      background: var(--black);
+      color: #ffffff;
+      border-color: var(--black);
+    }
+
+    @media (max-width: 640px) {
+      .btn-action-blue, .btn-action-dark {
+        width: 100%;
+        text-align: center;
+      }
+    }
+
+    .thinking-bubble {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 4px 14px 14px 14px;
+      padding: 0.85rem 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.86rem;
+      color: var(--slate-600);
+    }
+
+    .spinner-blue {
+      width: 15px;
+      height: 15px;
+      border: 2px solid var(--blue-border);
+      border-top-color: var(--blue);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* =========================================================
+       FULL-WIDTH DOCKED CHAT COMPOSER BAR
+       ========================================================= */
+    .composer-wrap {
+      padding: 0.95rem 1.75rem 1.15rem;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      width: 100%;
+    }
+
+    @media (max-width: 640px) {
+      .composer-wrap {
+        padding: 0.75rem 0.85rem 0.9rem;
+      }
+    }
+
+    .composer-box {
+      width: 100%;
+      max-width: 100%;
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      background: var(--bg-surface);
+      padding: 0.65rem 0.9rem;
+      box-shadow: var(--shadow-xs);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .composer-box:focus-within {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .composer-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.55rem;
+      padding-bottom: 0.5rem;
+      margin-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .reporter-input {
+      border: none;
+      background: transparent;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--slate-900);
+      flex: 1 1 160px;
+      min-width: 0;
+      outline: none;
+    }
+
+    .reporter-input::placeholder {
+      color: var(--slate-400);
+    }
+
+    .diag-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.26rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-page);
+      color: var(--slate-600);
+      font-family: var(--font-sans);
+      font-size: 0.73rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .diag-toggle-btn:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .diag-toggle-btn.active {
+      background: var(--blue-soft);
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .composer-main-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 0.65rem;
+    }
+
+    .chat-textarea {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      color: var(--black);
+      resize: none;
+      outline: none;
+      min-height: 40px;
+      max-height: 140px;
+      line-height: 1.45;
+      padding: 0.25rem 0.1rem;
+    }
+
+    .chat-textarea::placeholder {
+      color: var(--slate-400);
+    }
+
+    .send-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: none;
+      background: var(--blue);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease;
+    }
+
+    .send-btn:hover:not(:disabled) {
+      background: var(--blue-hover);
+    }
+
+    .send-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .composer-hint {
+      width: 100%;
+      max-width: 100%;
+      margin: 0.42rem 0 0;
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.73rem;
+      color: var(--slate-400);
+    }
+
+    @media (max-width: 480px) {
+      .composer-hint span:first-child {
+        display: none;
+      }
+      .composer-hint {
+        justify-content: flex-end;
+      }
+    }
+
+    /* =========================================================
+       VIEW 2: IT SPECIALIST QUEUES, TECHNICAL CLASSIFICATION & LOGS
+       ========================================================= */
+    .page-header {
+      margin-bottom: 1.35rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      width: 100%;
+    }
+
+    .page-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--black);
+    }
+
+    @media (max-width: 640px) {
+      .page-title {
+        font-size: 1.28rem;
+      }
+    }
+
+    .page-subtitle {
+      font-size: 0.88rem;
+      color: var(--slate-600);
+      margin-top: 0.2rem;
+    }
+
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.35rem;
+      width: 100%;
+    }
+
+    @media (max-width: 820px) {
+      .metrics-row {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+      }
+    }
+
+    .metric-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.1rem 1.2rem;
+      min-width: 0;
+    }
+
+    @media (max-width: 480px) {
+      .metric-box {
+        padding: 0.9rem 0.95rem;
+      }
+    }
+
+    .metric-label {
+      font-size: 0.69rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--slate-500);
+    }
+
+    .metric-num {
+      font-family: var(--font-display);
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--black);
+      margin: 0.18rem 0;
+    }
+
+    @media (max-width: 480px) {
+      .metric-num {
+        font-size: 1.55rem;
+      }
+    }
+
+    .metric-num.blue {
+      color: var(--blue);
+    }
+
+    .metric-hint {
+      font-size: 0.76rem;
+      color: var(--slate-600);
+    }
+
+    .queues-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.35rem;
+      align-items: start;
+      width: 100%;
+    }
+
+    @media (max-width: 960px) {
+      .queues-split {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-xs);
+      padding: 1.35rem;
+      width: 100%;
+      min-width: 0;
+    }
+
+    @media (max-width: 640px) {
+      .card {
+        padding: 1.05rem;
+      }
+    }
+
+    .card-head {
+      margin-bottom: 1.05rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--black);
+    }
+
+    .card-desc {
+      font-size: 0.8rem;
+      color: var(--slate-500);
+      margin-top: 0.18rem;
+    }
+
+    .ticket-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .t-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1.05rem;
+      background: var(--bg-surface);
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
+
+    .t-item.accent-blue {
+      border-left: 3px solid var(--blue);
+    }
+
+    .t-item.accent-black {
+      border-left: 3px solid var(--black);
+    }
+
+    .t-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.48rem;
+    }
+
+    .t-issue {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--black);
+      margin-bottom: 0.35rem;
+    }
+
+    .t-meta {
+      font-size: 0.77rem;
+      color: var(--slate-500);
+      margin-bottom: 0.5rem;
+    }
+
+    .t-note {
+      font-size: 0.81rem;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.75rem;
+      border-radius: 6px;
+      color: var(--slate-800);
+      margin-bottom: 0.55rem;
+    }
+
+    .t-card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .btn-json-toggle {
+      background: var(--bg-subtle);
+      color: var(--slate-800);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.48rem 0.85rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-json-toggle:hover {
+      border-color: var(--black);
+    }
+
+    .btn-tech-resolve {
+      background: var(--blue);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 0.48rem 0.85rem;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-tech-resolve:hover:not(:disabled) {
+      background: var(--blue-hover);
+    }
+
+    .json-pre {
+      display: none;
+      margin-top: 0.75rem;
+      background: var(--black);
+      color: #e2e8f0;
+      padding: 0.85rem;
+      border-radius: var(--radius-md);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      overflow-x: auto;
+      max-width: 100%;
+      line-height: 1.45;
+    }
+
+    .json-pre.open {
+      display: block;
+    }
+
+    /* =========================================================
+       VIEW 3: GLPI API & EXTERNAL CONNECTION ENDPOINTS
+       ========================================================= */
+    .endpoint-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.35rem;
+      align-items: start;
+      width: 100%;
+    }
+
+    @media (max-width: 960px) {
+      .endpoint-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+    }
+
+    .ep-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      padding: 0.8rem 0.95rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-page);
+      margin-bottom: 0.65rem;
+      min-width: 0;
+    }
+
+    .method-pill {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 0.2rem 0.5rem;
+      border-radius: 5px;
+      background: var(--black);
+      color: #ffffff;
+    }
+
+    .method-pill.post {
+      background: var(--blue);
+    }
+
+    .ep-path {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--black);
+      overflow-wrap: anywhere;
+    }
+
+    .ep-desc {
+      font-size: 0.77rem;
+      color: var(--slate-600);
+      margin-top: 3px;
+    }
+
+    .glpi-contract-box {
+      margin-top: 1rem;
+      padding: 0.9rem 1rem;
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      border-radius: var(--radius-md);
+      font-size: 0.8rem;
+      color: var(--slate-900);
+      overflow-wrap: anywhere;
+    }
+
+    .glpi-contract-box code {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      background: #ffffff;
+      padding: 0.12rem 0.36rem;
+      border-radius: 4px;
+      border: 1px solid var(--blue-border);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       FIXED FROSTED TRANSLUCENT GLASS TOP BAR WITH ROLE SWITCHER
+       ========================================================= -->
+  <header class="topbar" id="mainTopbar">
+    <div class="topbar-left">
+      <a href="#" class="brand-lockup" onclick="switchView('intro'); return false;" title="View Platform Overview">
+        <svg class="brand-logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#000000"/>
+          <circle cx="32" cy="32" r="25" stroke="#FFFFFF" stroke-width="2.2" stroke-dasharray="6 4"/>
+          <circle cx="32" cy="32" r="19.5" stroke="#3B82F6" stroke-width="2"/>
+          <circle cx="32" cy="7" r="3" fill="#3B82F6"/>
+          <circle cx="54" cy="21" r="2.8" fill="#FFFFFF"/>
+          <circle cx="54" cy="43" r="3" fill="#3B82F6"/>
+          <circle cx="32" cy="57" r="3" fill="#FFFFFF"/>
+          <circle cx="12" cy="46" r="2.8" fill="#3B82F6"/>
+          <rect x="19" y="22" width="26" height="17" rx="3" fill="#09090B" stroke="#FFFFFF" stroke-width="2.4"/>
+          <path d="M26 44H38" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M32 39V44" stroke="#FFFFFF" stroke-width="2.4"/>
+          <path d="M34 24.5L27.5 31.5H32.5L30.5 36.5L37 29.5H32L34 24.5Z" fill="#3B82F6"/>
+        </svg>
+
+        <div class="brand-text-group">
+          <div class="brand-title-row">
+            <span class="brand-wordmark">SmartDesk</span>
+            <span class="brand-pill">AT1</span>
+          </div>
+          <span class="brand-tagline">Automated IT Help &amp; Support Desk</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="topbar-right">
+      <div class="role-switcher" role="group" aria-label="Switch Workspace Role">
+        <span class="role-label-prefix">Role</span>
+        <button type="button" class="role-opt active" id="roleEmployeeBtn" onclick="setRole('employee')">
+          Employee
+        </button>
+        <button type="button" class="role-opt tech" id="roleTechBtn" onclick="setRole('technician')">
+          IT Specialist
+        </button>
+      </div>
+
+      <button type="button" class="top-cta-btn" onclick="startNewChat()">
+        + New Request
+      </button>
+    </div>
+
+    <!-- Live Scroll Progress Line -->
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div class="scroll-progress-fill" id="scrollProgressFill"></div>
+    </div>
+  </header>
+
+  <!-- Elevated Authority Status Bar (Visible in IT Specialist Role) -->
+  <div class="tech-auth-bar" id="techAuthBar">
+    <div class="tech-auth-left">
+      <span class="tech-auth-badge">Elevated Role</span>
+      <span><strong>IT Specialist Mode Active</strong> — Full escalation queue management, ticket closure authority, and GLPI API access unlocked (production enforces Enterprise SSO).</span>
+    </div>
+    <button type="button" class="tech-exit-btn" onclick="setRole('employee')">Switch to Employee View</button>
+  </div>
+
+  <!-- =========================================================
+       MAIN WORKSPACE SHELL
+       ========================================================= -->
+  <div class="app-shell">
+    <!-- Left Navigation Rail -->
+    <aside class="left-rail" aria-label="Workspace Navigation">
+      <div class="rail-caption">Start Here</div>
+
+      <button type="button" class="rail-btn active" id="navIntro" onclick="switchView('intro')">
+        <span class="rail-btn-left">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="3" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/>
+            <rect x="14" y="14" width="7" height="7" rx="1"/>
+          </svg>
+          <span>Platform Intro</span>
+        </span>
+      </button>
+
+      <div class="rail-divider"></div>
+      <div class="rail-caption">Employee Homepage</div>
+
+      <button type="button" class="rail-btn" id="navTriage" onclick="switchView('triage')">
+        <span class="rail-btn-left">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+          <span>Get IT Help</span>
+        </span>
+      </button>
+
+      <!-- Privileged IT Specialist Section (Unlocked when Role = IT Specialist) -->
+      <div class="tech-rail-group" id="techRailGroup">
+        <div class="rail-divider"></div>
+        <div class="rail-caption">Technical Staff</div>
+
+        <button type="button" class="rail-btn" id="navQueues" onclick="switchView('queues')">
+          <span class="rail-btn-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M4 6h16M4 12h16M4 18h10"/>
+            </svg>
+            <span>IT Specialist</span>
+          </span>
+          <span class="rail-count" id="railTicketCount">0</span>
+        </button>
+
+        <button type="button" class="rail-btn" id="navApi" onclick="switchView('api')">
+          <span class="rail-btn-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="16 18 22 12 16 6"/>
+              <polyline points="8 6 2 12 8 18"/>
+            </svg>
+            <span>GLPI API</span>
+          </span>
+        </button>
+      </div>
+
+      <!-- Employee Role Governance Notice -->
+      <div class="rail-locked-note" id="railLockedNote">
+        <strong>Employee Access Active</strong><br />
+        Admin queues and GLPI API endpoints are restricted to IT Specialists.
+        <button type="button" onclick="openPrivilegedView('queues')">Switch to IT Specialist &rarr;</button>
+      </div>
+    </aside>
+
+    <!-- Main Full-Width Dynamic Canvas -->
+    <main class="main-canvas">
+
+      <!-- =====================================================
+           VIEW 0: QUICK PLATFORM INTRO & SECTION DIRECTORY
+           ===================================================== -->
+      <section id="panelIntro" class="view-panel active">
+        <div class="intro-wrapper animate-fade" id="introWrapper">
+          <!-- Hero Intro Banner -->
+          <div class="intro-hero-banner">
+            <span class="intro-eyebrow">Automated Tier-1 IT Help &amp; Support Desk</span>
+            <h1 class="intro-title">
+              This is <span>SmartDesk AT1</span> — your automated IT support and ticket routing system.
+            </h1>
+            <p class="intro-lead">
+              SmartDesk AT1 connects everyday staff with technical IT teams seamlessly. Every request is saved automatically as a tracked ticket with no track lost—employees get simple, plain-language troubleshooting without confusing technical terms, while IT specialists receive automated fault classification, organized escalation queues, and ready-to-sync GLPI ticket payloads.
+            </p>
+            <div class="intro-cta-row">
+              <button type="button" class="btn-intro-primary" onclick="switchView('triage')">
+                Proceed to Employee Support Homepage &rarr;
+              </button>
+              <button type="button" class="btn-intro-secondary" onclick="openPrivilegedView('queues')">
+                Switch to IT Specialist Mode &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- Dual Value Proposition: Everyday Users vs. Technical Staff -->
+          <div class="audience-grid">
+            <div class="audience-card highlight-blue">
+              <span class="audience-badge blue">For Employees &amp; Staff</span>
+              <h2 class="audience-title">Simple, Plain-Language Device Support</h2>
+              <p class="audience-desc">
+                Designed for non-technical team members who just want their computer, Wi-Fi, shared folder, or office printer working again quickly.
+              </p>
+              <ul class="audience-points">
+                <li>
+                  <span class="check-dot">&#10003;</span>
+                  <span><strong>Saved Automatically With No Track Lost:</strong> Every request you submit is saved and tracked automatically from start to finish so nothing is ever lost.</span>
+                </li>
+                <li>
+                  <span class="check-dot">&#10003;</span>
+                  <span><strong>Instant 3-Step Self-Fix Guides:</strong> Get clear, easy-to-follow instructions for everyday software, Wi-Fi, or folder access issues.</span>
+                </li>
+                <li>
+                  <span class="check-dot">&#10003;</span>
+                  <span><strong>Automatic Hardware Dispatch &amp; One-Click Escalation:</strong> Physical repairs notify a technician immediately, or you can escalate in one click if quick steps don’t solve it.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="audience-card highlight-black">
+              <span class="audience-badge black">For Technical Staff &amp; IT Specialists</span>
+              <h2 class="audience-title">Role-Gated Triage, Queues &amp; GLPI Sync</h2>
+              <p class="audience-desc">
+                Built for L1/L2 IT support engineers and system administrators with elevated queue authority to close tickets and manage GLPI records.
+              </p>
+              <ul class="audience-points">
+                <li>
+                  <span class="check-dot dark">&#10003;</span>
+                  <span><strong>Role-Separated Authority:</strong> Standard employees access self-service only; IT Specialists unlock escalation queues, ticket resolution controls, and API payloads.</span>
+                </li>
+                <li>
+                  <span class="check-dot dark">&#10003;</span>
+                  <span><strong>Structured Specialist Queues:</strong> Routes unresolved or physical hardware faults (<code>GLPI Status 2</code>) directly to the right technical team.</span>
+                </li>
+                <li>
+                  <span class="check-dot dark">&#10003;</span>
+                  <span><strong>External GLPI REST Integration:</strong> Exposes clean endpoints and outbound JSON payloads formatted for <code>/apirest.php/Ticket</code>.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Interactive Directory of All Sections -->
+          <div class="directory-block">
+            <div class="directory-header">
+              <div>
+                <h2 class="directory-title">Explore SmartDesk AT1 Sections</h2>
+                <p class="directory-sub">Select any section below—admin views will automatically switch you into IT Specialist mode.</p>
+              </div>
+            </div>
+
+            <div class="section-cards-grid">
+              <div class="sec-card" onclick="switchView('triage')">
+                <div class="sec-card-top">
+                  <div class="sec-card-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                    </svg>
+                  </div>
+                  <div class="sec-card-role">Employee Role &bull; Homepage</div>
+                  <h3 class="sec-card-title">Get IT Help (Support Chat)</h3>
+                  <p class="sec-card-desc">
+                    Describe any computer, network, or printer problem in plain English—your ticket is saved automatically with instant guided steps or technician dispatch.
+                  </p>
+                </div>
+                <span class="sec-card-link">Go to Homepage &rarr;</span>
+              </div>
+
+              <div class="sec-card" onclick="openPrivilegedView('queues')">
+                <div class="sec-card-top">
+                  <div class="sec-card-icon dark">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <path d="M4 6h16M4 12h16M4 18h10"/>
+                    </svg>
+                  </div>
+                  <div class="sec-card-role">IT Specialist Role &bull; Elevated Authority</div>
+                  <h3 class="sec-card-title">IT Specialist Queues &amp; Telemetry</h3>
+                  <p class="sec-card-desc">
+                    Monitor real-time Tier-1 deflection rates, inspect escalated L2 hardware/software queues, resolve open tickets, and view GLPI JSON payloads.
+                  </p>
+                </div>
+                <span class="sec-card-link">Switch to IT Specialist &rarr;</span>
+              </div>
+
+              <div class="sec-card" onclick="openPrivilegedView('api')">
+                <div class="sec-card-top">
+                  <div class="sec-card-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <polyline points="16 18 22 12 16 6"/>
+                      <polyline points="8 6 2 12 8 18"/>
+                    </svg>
+                  </div>
+                  <div class="sec-card-role">IT Specialist Role &bull; Integration</div>
+                  <h3 class="sec-card-title">External GLPI API &amp; Endpoints</h3>
+                  <p class="sec-card-desc">
+                    Inspect REST API endpoints, authentication headers (<code>Session-Token</code>, <code>App-Token</code>), and live outbound GLPI ticket schemas.
+                  </p>
+                </div>
+                <span class="sec-card-link">Inspect GLPI API &rarr;</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Phase 2 Future Roadmap -->
+          <div class="roadmap-block">
+            <div class="directory-header">
+              <div>
+                <h2 class="directory-title">Future Platform Potential (Phase 2 Roadmap)</h2>
+                <p class="directory-sub">Planned capabilities built on top of SmartDesk AT1’s automated triage engine.</p>
+              </div>
+            </div>
+
+            <div class="roadmap-grid">
+              <div class="roadmap-card">
+                <span class="roadmap-phase">Phase 2.1 &bull; Live Sync</span>
+                <div class="roadmap-title">Two-Way GLPI Webhook Sync</div>
+                <p class="roadmap-desc">Real-time status updates when IT engineers post replies or close tickets directly inside GLPI.</p>
+              </div>
+
+              <div class="roadmap-card">
+                <span class="roadmap-phase">Phase 2.2 &bull; Workplace Chat</span>
+                <div class="roadmap-title">Microsoft Teams &amp; Slack Bot</div>
+                <p class="roadmap-desc">Allow staff to report device problems and run guided fixes inside their everyday messaging app.</p>
+              </div>
+
+              <div class="roadmap-card">
+                <span class="roadmap-phase">Phase 2.3 &bull; Access Control</span>
+                <div class="roadmap-title">Enterprise SSO &amp; Self-Service Unlocks</div>
+                <p class="roadmap-desc">Enforce Azure AD / LDAP role authentication and automated domain password resets.</p>
+              </div>
+
+              <div class="roadmap-card">
+                <span class="roadmap-phase">Phase 2.4 &bull; Analytics</span>
+                <div class="roadmap-title">Recurring Outage Detection</div>
+                <p class="roadmap-desc">Automatic alerts when multiple employees report the same network or printer fault within minutes.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           VIEW 1: SPREAD-OUT PLAIN-LANGUAGE EMPLOYEE SUPPORT CHAT
+           ===================================================== -->
+      <section id="panelTriage" class="view-panel">
+        <div class="chat-shell">
+          <div class="chat-header">
+            <div>
+              <div class="chat-header-title">SmartDesk Support Assistant</div>
+              <div class="chat-header-sub">Describe your computer, Wi-Fi, or printer issue for quick step-by-step help</div>
+            </div>
+            <div class="chat-header-actions">
+              <form class="track-bar" onsubmit="trackTicketStatus(event)">
+                <input
+                  type="text"
+                  id="trackTicketInput"
+                  class="track-input"
+                  placeholder="Track ticket (AT1-...)"
+                  maxlength="24"
+                />
+                <button type="submit" class="track-btn">Track</button>
+              </form>
+              <button type="button" class="btn-clear-chat" onclick="switchView('intro')">Platform Intro</button>
+              <button type="button" class="btn-clear-chat" onclick="startNewChat()">Start Over</button>
+            </div>
+          </div>
+
+          <!-- Live Ticket Lookup Banner -->
+          <div class="track-result-banner" id="trackResultBanner">
+            <div id="trackResultText"></div>
+            <button type="button" class="track-close-btn" onclick="closeTrackBanner()">Dismiss</button>
+          </div>
+
+          <!-- Conversational Feed (Full-Width Spread) -->
+          <div class="chat-stream" id="chatStream">
+            <div class="welcome-hero" id="welcomeHero">
+              <span class="welcome-badge">24/7 Employee IT Support</span>
+              <h1 class="welcome-title">How can we help with your device today?</h1>
+              <p class="welcome-desc">
+                Tell us what isn’t working below. Every request is saved automatically, and we’ll guide you through simple fixes right away or send an IT specialist if a repair is needed.
+              </p>
+
+              <div class="prompt-cards">
+                <button type="button" class="prompt-card" onclick="runPresetPrompt('wifi')">
+                  <div>
+                    <div class="prompt-card-tag">Wi-Fi &amp; Internet</div>
+                    <div class="prompt-card-title">Wi-Fi is connected, but pages won't load</div>
+                  </div>
+                  <div class="prompt-card-sub">Follow 3 quick steps to get back online</div>
+                </button>
+
+                <button type="button" class="prompt-card" onclick="runPresetPrompt('printer')">
+                  <div>
+                    <div class="prompt-card-tag">Office Printer</div>
+                    <div class="prompt-card-title">3rd Floor printer has a paper jam</div>
+                  </div>
+                  <div class="prompt-card-sub">Send a technician straight to the printer</div>
+                </button>
+
+                <button type="button" class="prompt-card" onclick="runPresetPrompt('drive')">
+                  <div>
+                    <div class="prompt-card-tag">Shared Folders</div>
+                    <div class="prompt-card-title">Can't open the shared HR folder</div>
+                  </div>
+                  <div class="prompt-card-sub">Check folder access or notify IT support</div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Full-Width Bottom Chat Composer -->
+          <form class="composer-wrap" id="chatForm" onsubmit="handleChatSubmit(event)">
+            <div class="composer-box">
+              <div class="composer-top-meta">
+                <input
+                  type="text"
+                  id="userName"
+                  class="reporter-input"
+                  maxlength="60"
+                  placeholder="Your name and department (optional)"
+                />
+                <button
+                  type="button"
+                  class="diag-toggle-btn"
+                  id="diagToggleBtn"
+                  onclick="toggleDeviceDiagnostics()"
+                  title="Simulate attaching workstation network and device health diagnostics"
+                >
+                  + Attach Device Health
+                </button>
+              </div>
+
+              <div class="composer-main-row">
+                <textarea
+                  id="issueText"
+                  class="chat-textarea"
+                  rows="1"
+                  maxlength="600"
+                  placeholder="Describe what you need help with (e.g., My laptop Wi-Fi is connected, but websites won't open)..."
+                  oninput="handleTextareaInput(this)"
+                  onkeydown="handleComposerKeydown(event)"
+                  required
+                ></textarea>
+
+                <button type="submit" class="send-btn" id="sendBtn" title="Send Request">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="22" y1="2" x2="11" y2="13"/>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="composer-hint">
+              <span>Press <strong>Enter</strong> to send &bull; <strong>Shift + Enter</strong> for a new line</span>
+              <span id="issueCharCount">0 / 600</span>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           VIEW 2: IT SPECIALIST QUEUES, TECHNICAL CLASSIFICATION & LOGS
+           ===================================================== -->
+      <section id="panelQueues" class="view-panel">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">IT Specialist Queues &amp; Technical Audit Log</h1>
+            <p class="page-subtitle">Real-time Tier-1 deflection telemetry, fault classifications, specialist queues, and GLPI ticket payloads.</p>
+          </div>
+          <button type="button" class="btn-json-toggle" onclick="loadTickets()">Refresh Queues</button>
+        </div>
+
+        <div class="metrics-row">
+          <div class="metric-box">
+            <div class="metric-label">Tier-1 Deflection Rate</div>
+            <div class="metric-num blue" id="kpiDeflection">0%</div>
+            <div class="metric-hint">Auto-resolved without L2 handoff</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Closed (Resolved)</div>
+            <div class="metric-num" id="kpiAutoResolved">0</div>
+            <div class="metric-hint">Logged as GLPI status 6</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Active L2 / Field Escalations</div>
+            <div class="metric-num blue" id="kpiEscalated">0</div>
+            <div class="metric-hint">Assigned to specialist queues</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Total Real-Time Tickets</div>
+            <div class="metric-num" id="kpiTotal">0</div>
+            <div class="metric-hint">100% live incident traceability</div>
+          </div>
+        </div>
+
+        <div class="queues-split">
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">Escalated Specialist Queue (GLPI Status 2)</h2>
+              <p class="card-desc">Physical hardware dispatches and unresolved Tier-1 handovers with fault classification and attempted steps.</p>
+            </div>
+            <div class="ticket-list" id="escalatedList"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">Resolved Tickets (GLPI Status 6)</h2>
+              <p class="card-desc">Self-service and technician-closed resolutions logged in the live audit trail.</p>
+            </div>
+            <div class="ticket-list" id="resolvedList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           VIEW 3: EXTERNAL GLPI CONNECTION ENDPOINTS & SCHEMA
+           ===================================================== -->
+      <section id="panelApi" class="view-panel">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">External GLPI Integration &amp; REST Endpoints</h1>
+            <p class="page-subtitle">REST endpoints for connecting SmartDesk AT1 to an external GLPI instance and inspecting outbound ticket payloads.</p>
+          </div>
+        </div>
+
+        <div class="endpoint-grid">
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">SmartDesk AT1 REST Endpoints</h2>
+              <p class="card-desc">Use these endpoints to integrate SmartDesk AT1 with external GLPI webhooks or ITSM pipelines.</p>
+            </div>
+
+            <div class="ep-row">
+              <div>
+                <div><span class="method-pill post">POST</span> <span class="ep-path">/api/triage</span></div>
+                <div class="ep-desc">Classifies fault type (Software/Config vs. Physical/Hardware), generates 3 self-fix steps, and builds the GLPI payload.</div>
+              </div>
+            </div>
+
+            <div class="ep-row">
+              <div>
+                <div><span class="method-pill post">POST</span> <span class="ep-path">/api/tickets/{id}/resolve</span></div>
+                <div class="ep-desc">Updates ticket status to <code>AUTO_RESOLVED</code> and maps outbound payload to GLPI <code>status: 6 (Closed)</code>.</div>
+              </div>
+            </div>
+
+            <div class="ep-row">
+              <div>
+                <div><span class="method-pill post">POST</span> <span class="ep-path">/api/tickets/{id}/escalate</span></div>
+                <div class="ep-desc">Routes unresolved tickets to specialist queues and maps outbound payload to GLPI <code>status: 2 (Assigned)</code>.</div>
+              </div>
+            </div>
+
+            <div class="ep-row">
+              <div>
+                <div><span class="method-pill">GET</span> <span class="ep-path">/api/tickets</span></div>
+                <div class="ep-desc">Exports real-time deflection metrics, specialist queues, and GLPI-formatted JSON records for external sync.</div>
+              </div>
+              <button type="button" class="btn-json-toggle" onclick="inspectLiveApi()">Test Live</button>
+            </div>
+
+            <div class="ep-row" style="margin-bottom:0;">
+              <div>
+                <div><span class="method-pill">GET</span> <span class="ep-path">/docs</span></div>
+                <div class="ep-desc">Interactive OpenAPI / Swagger specification for external API consumers.</div>
+              </div>
+              <a href="/docs" target="_blank" class="btn-json-toggle" style="text-decoration:none;">Open Swagger</a>
+            </div>
+
+            <div class="glpi-contract-box">
+              <strong>External GLPI Target Endpoint:</strong><br />
+              Forward the generated JSON payload directly to <code>POST &lt;YOUR_GLPI_URL&gt;/apirest.php/Ticket</code> with headers <code>Session-Token</code> and <code>App-Token</code>.
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">Live Outbound GLPI Ticket Payload</h2>
+              <p class="card-desc">Ready-to-ingest JSON schema formatted for external GLPI <code>/apirest.php/Ticket</code>.</p>
+            </div>
+            <pre class="json-pre open" id="apiLiveOutput" style="margin-top:0; max-height:440px;">Loading latest GLPI payload...</pre>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    /* Render high-DPI PNG favicon & Apple Touch Icon fallback via Canvas */
+    (function generatePngFavicons() {
+      try {
+        const svgEl = document.getElementById("faviconSvg");
+        if (!svgEl) return;
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement("canvas");
+          canvas.width = 180;
+          canvas.height = 180;
+          const ctx = canvas.getContext("2d");
+          if (ctx) {
+            ctx.drawImage(img, 0, 0, 180, 180);
+            const pngDataUrl = canvas.toDataURL("image/png");
+            const pngLink = document.getElementById("faviconPng");
+            const appleLink = document.getElementById("appleTouchIcon");
+            if (pngLink) pngLink.href = pngDataUrl;
+            if (appleLink) appleLink.href = pngDataUrl;
+          }
+        };
+        img.src = svgEl.href;
+      } catch (e) {
+        // SVG favicon remains active automatically
+      }
+    })();
+
+    /* Keep fixed-header body offset synced cleanly across desktop/mobile without layout shift */
+    function syncHeaderOffset() {
+      const topbar = document.getElementById("mainTopbar");
+      if (!topbar) return;
+      document.documentElement.style.setProperty("--header-offset", `${topbar.offsetHeight}px`);
+    }
+
+    /* Smooth, rAF-throttled Translucent Header & Scroll Progress Updater (Zero Jitter) */
+    let scrollTicking = false;
+    function applyHeaderScrollVisuals() {
+      scrollTicking = false;
+      const topbar = document.getElementById("mainTopbar");
+      const progressFill = document.getElementById("scrollProgressFill");
+      if (!topbar) return;
+
+      const winScroll = window.scrollY || document.documentElement.scrollTop || 0;
+      const chatStream = document.getElementById("chatStream");
+      const chatScroll = chatStream && currentView === "triage" ? chatStream.scrollTop : 0;
+      const activeScroll = Math.max(winScroll, chatScroll);
+
+      if (activeScroll > 8) {
+        topbar.classList.add("scrolled");
+      } else {
+        topbar.classList.remove("scrolled");
+      }
+
+      if (progressFill) {
+        let pct = 0;
+        if (currentView === "triage" && chatStream && chatStream.scrollHeight > chatStream.clientHeight) {
+          pct = (chatStream.scrollTop / (chatStream.scrollHeight - chatStream.clientHeight)) * 100;
+        } else {
+          const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+          if (docHeight > 0) {
+            pct = (winScroll / docHeight) * 100;
+          }
+        }
+        progressFill.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+      }
+    }
+
+    function requestHeaderScrollUpdate() {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        window.requestAnimationFrame(applyHeaderScrollVisuals);
+      }
+    }
+
+    window.addEventListener("scroll", requestHeaderScrollUpdate, { passive: true });
+    window.addEventListener("resize", () => {
+      syncHeaderOffset();
+      requestHeaderScrollUpdate();
+    }, { passive: true });
+
+    document.addEventListener("DOMContentLoaded", () => {
+      syncHeaderOffset();
+      const topbar = document.getElementById("mainTopbar");
+      if (topbar && "ResizeObserver" in window) {
+        new ResizeObserver(syncHeaderOffset).observe(topbar);
+      }
+      const chatStream = document.getElementById("chatStream");
+      if (chatStream) {
+        chatStream.addEventListener("scroll", requestHeaderScrollUpdate, { passive: true });
+      }
+      applyHeaderScrollVisuals();
+    });
+
+    const PRESETS = {
+      wifi: {
+        user_name: "Zainab Lawal (Marketing)",
+        issue_text: "My laptop shows Wi-Fi connected, but websites and Microsoft Teams refuse to load."
+      },
+      printer: {
+        user_name: "Emeka Nwosu (Accounts)",
+        issue_text: "The 3rd Floor HP LaserJet network printer has a paper jam inside the fuser unit and is flashing an error light."
+      },
+      drive: {
+        user_name: "Fatima Abdullahi (HR)",
+        issue_text: "After resetting my Windows password this morning, the shared HR network folder says Access Denied."
+      }
+    };
+
+    const GLPI_TEMPLATE_PREVIEW = {
+      _note: "No real-time user tickets submitted yet. Below is the outbound schema sent once a user submits a request:",
+      input: {
+        name: "[SmartDesk AT1] Sample Ticket Subject",
+        content: "Reported by Employee | Fault Type: Software/Config | Attempted Steps Attached",
+        status: 2,
+        urgency: 3,
+        impact: 3,
+        priority: 3,
+        type: 1
+      }
+    };
+
+    let currentRole = "employee";
+    let currentView = "intro";
+    let attachDiagnostics = false;
+
+    function setRole(role) {
+      currentRole = role === "technician" ? "technician" : "employee";
+      const isTech = currentRole === "technician";
+
+      document.getElementById("roleEmployeeBtn").classList.toggle("active", !isTech);
+      document.getElementById("roleTechBtn").classList.toggle("active", isTech);
+      document.getElementById("techAuthBar").classList.toggle("visible", isTech);
+      document.getElementById("techRailGroup").classList.toggle("unlocked", isTech);
+      document.getElementById("railLockedNote").style.display = isTech ? "none" : "block";
+
+      if (!isTech && (currentView === "queues" || currentView === "api")) {
+        switchView("triage");
+      }
+      if (isTech) {
+        loadTickets();
+      }
+    }
+
+    function openPrivilegedView(viewName) {
+      if (currentRole !== "technician") {
+        setRole("technician");
+      }
+      switchView(viewName);
+    }
+
+    function toggleDeviceDiagnostics() {
+      attachDiagnostics = !attachDiagnostics;
+      const btn = document.getElementById("diagToggleBtn");
+      if (!btn) return;
+      btn.classList.toggle("active", attachDiagnostics);
+      btn.textContent = attachDiagnostics ? "✓ Device Health Attached" : "+ Attach Device Health";
+    }
+
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getInitials(name) {
+      const clean = (name || "Guest Staff").trim();
+      const parts = clean.split(/\s+/);
+      if (parts.length >= 2) {
+        return (parts[0][0] + parts[1][0]).toUpperCase();
+      }
+      return clean.slice(0, 2).toUpperCase();
+    }
+
+    function handleTextareaInput(el) {
+      el.style.height = "auto";
+      el.style.height = Math.min(el.scrollHeight, 140) + "px";
+      document.getElementById("issueCharCount").textContent = `${el.value.length} / 600`;
+    }
+
+    function handleComposerKeydown(event) {
+      if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        document.getElementById("chatForm").requestSubmit();
+      }
+    }
+
+    function triggerIntroFade() {
+      const wrapper = document.getElementById("introWrapper");
+      if (!wrapper) return;
+      wrapper.classList.remove("animate-fade");
+      void wrapper.offsetWidth;
+      wrapper.classList.add("animate-fade");
+    }
+
+    function switchView(viewName) {
+      if ((viewName === "queues" || viewName === "api") && currentRole !== "technician") {
+        setRole("technician");
+      }
+      currentView = viewName;
+
+      const views = ["intro", "triage", "queues", "api"];
+      views.forEach((v) => {
+        const cap = v.charAt(0).toUpperCase() + v.slice(1);
+        const panel = document.getElementById(`panel${cap}`);
+        const nav = document.getElementById(`nav${cap}`);
+        if (panel) panel.classList.toggle("active", v === viewName);
+        if (nav) nav.classList.toggle("active", v === viewName);
+      });
+      if (viewName === "intro") {
+        triggerIntroFade();
+      }
+      if (viewName === "queues" || viewName === "api") {
+        loadTickets();
+      }
+      window.scrollTo({ top: 0, behavior: "auto" });
+      requestHeaderScrollUpdate();
+    }
+
+    function startNewChat() {
+      switchView("triage");
+      closeTrackBanner();
+      document.getElementById("userName").value = "";
+      const issueEl = document.getElementById("issueText");
+      issueEl.value = "";
+      issueEl.style.height = "auto";
+      document.getElementById("issueCharCount").textContent = "0 / 600";
+
+      const stream = document.getElementById("chatStream");
+      stream.innerHTML = `
+        <div class="welcome-hero" id="welcomeHero">
+          <span class="welcome-badge">24/7 Employee IT Support</span>
+          <h1 class="welcome-title">How can we help with your device today?</h1>
+          <p class="welcome-desc">
+            Tell us what isn’t working below. Every request is saved automatically, and we’ll guide you through simple fixes right away or send an IT specialist if a repair is needed.
+          </p>
+          <div class="prompt-cards">
+            <button type="button" class="prompt-card" onclick="runPresetPrompt('wifi')">
+              <div>
+                <div class="prompt-card-tag">Wi-Fi &amp; Internet</div>
+                <div class="prompt-card-title">Wi-Fi is connected, but pages won't load</div>
+              </div>
+              <div class="prompt-card-sub">Follow 3 quick steps to get back online</div>
+            </button>
+            <button type="button" class="prompt-card" onclick="runPresetPrompt('printer')">
+              <div>
+                <div class="prompt-card-tag">Office Printer</div>
+                <div class="prompt-card-title">3rd Floor printer has a paper jam</div>
+              </div>
+              <div class="prompt-card-sub">Send a technician straight to the printer</div>
+            </button>
+            <button type="button" class="prompt-card" onclick="runPresetPrompt('drive')">
+              <div>
+                <div class="prompt-card-tag">Shared Folders</div>
+                <div class="prompt-card-title">Can't open the shared HR folder</div>
+              </div>
+              <div class="prompt-card-sub">Check folder access or notify IT support</div>
+            </button>
+          </div>
+        </div>
+      `;
+      requestHeaderScrollUpdate();
+    }
+
+    function runPresetPrompt(key) {
+      const preset = PRESETS[key];
+      if (!preset) return;
+      document.getElementById("userName").value = preset.user_name;
+      const issueEl = document.getElementById("issueText");
+      issueEl.value = preset.issue_text;
+      handleTextareaInput(issueEl);
+      document.getElementById("chatForm").requestSubmit();
+    }
+
+    function togglePayload(elementId) {
+      const box = document.getElementById(elementId);
+      if (box) box.classList.toggle("open");
+    }
+
+    function scrollStreamBottom() {
+      const stream = document.getElementById("chatStream");
+      stream.scrollTop = stream.scrollHeight;
+      requestHeaderScrollUpdate();
+    }
+
+    async function trackTicketStatus(event) {
+      event.preventDefault();
+      const inputEl = document.getElementById("trackTicketInput");
+      const query = inputEl.value.trim().toUpperCase();
+      if (!query) return;
+
+      const banner = document.getElementById("trackResultBanner");
+      const textEl = document.getElementById("trackResultText");
+
+      try {
+        const res = await fetch("/api/tickets");
+        const data = await res.json();
+        const match = data.all_tickets.find(
+          (t) =>
+            t.ticket_code.toUpperCase() === query ||
+            t.ticket_code.toUpperCase().endsWith(query)
+        );
+
+        if (!match) {
+          textEl.innerHTML = `No ticket found matching <strong>${escapeHtml(query)}</strong>. Check your ticket code (e.g., <code>AT1-1001</code>) and try again.`;
+        } else {
+          const readableStatus =
+            match.status === "AUTO_RESOLVED"
+              ? "Resolved & Closed (GLPI Status 6)"
+              : "Assigned to IT Specialist (GLPI Status 2)";
+          textEl.innerHTML = `<strong>${escapeHtml(match.ticket_code)}</strong> &bull; Status: <strong>${readableStatus}</strong> &bull; Team: <strong>${escapeHtml(match.assigned_team)}</strong> &bull; Logged: ${escapeHtml(match.created_at)}`;
+        }
+        banner.classList.add("open");
+      } catch (err) {
+        textEl.textContent = "Unable to check ticket status right now.";
+        banner.classList.add("open");
+      }
+    }
+
+    function closeTrackBanner() {
+      const banner = document.getElementById("trackResultBanner");
+      if (banner) banner.classList.remove("open");
+    }
+
+    async function handleChatSubmit(event) {
+      event.preventDefault();
+      const sendBtn = document.getElementById("sendBtn");
+      const userNameInput = document.getElementById("userName");
+      const issueInput = document.getElementById("issueText");
+
+      const rawName = userNameInput.value.trim();
+      const displayName = rawName || "Guest Staff";
+      const issueText = issueInput.value.trim();
+
+      if (!issueText) return;
+
+      const diagSnapshot = attachDiagnostics
+        ? "OS: Windows 11 Pro 23H2 | Wi-Fi: Connected (Gateway Ping Timeout) | DNS: 192.168.1.1 Unreachable | Print Spooler: Active"
+        : null;
+
+      const hero = document.getElementById("welcomeHero");
+      if (hero) hero.remove();
+
+      const stream = document.getElementById("chatStream");
+      const diagBadgeHtml = diagSnapshot
+        ? `<div><span class="user-diag-pill">+ Workstation Health Snapshot Attached</span></div>`
+        : "";
+
+      stream.insertAdjacentHTML(
+        "beforeend",
+        `
+        <div class="msg-row user">
+          <div class="avatar user-av">${escapeHtml(getInitials(displayName))}</div>
+          <div class="msg-content">
+            <div class="msg-sender">${escapeHtml(displayName)}</div>
+            <div class="user-bubble">
+              ${escapeHtml(issueText)}
+              ${diagBadgeHtml}
+            </div>
+          </div>
+        </div>
+        `
+      );
+
+      issueInput.value = "";
+      issueInput.style.height = "auto";
+      document.getElementById("issueCharCount").textContent = "0 / 600";
+
+      const thinkingId = `thinking-${Date.now()}`;
+      stream.insertAdjacentHTML(
+        "beforeend",
+        `
+        <div class="msg-row assistant" id="${thinkingId}">
+          <div class="avatar bot-av">AT1</div>
+          <div class="msg-content">
+            <div class="msg-sender">SmartDesk Support</div>
+            <div class="thinking-bubble">
+              <span class="spinner-blue"></span>
+              <span>Saving your ticket and preparing helpful steps...</span>
+            </div>
+          </div>
+        </div>
+        `
+      );
+      scrollStreamBottom();
+      sendBtn.disabled = true;
+
+      try {
+        const res = await fetch("/api/triage", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            user_name: displayName,
+            issue_text: issueText,
+            diag_logs: diagSnapshot
+          })
+        });
+
+        if (!res.ok) {
+          const errData = await res.json();
+          throw new Error(errData.detail || "Unable to submit your request right now.");
+        }
+
+        const ticket = await res.json();
+        const thinkingEl = document.getElementById(thinkingId);
+        if (thinkingEl) thinkingEl.remove();
+
+        appendBotTicketMessage(ticket);
+        loadTickets();
+      } catch (err) {
+        const thinkingEl = document.getElementById(thinkingId);
+        if (thinkingEl) thinkingEl.remove();
+        stream.insertAdjacentHTML(
+          "beforeend",
+          `
+          <div class="msg-row assistant">
+            <div class="avatar bot-av">AT1</div>
+            <div class="msg-content">
+              <div class="msg-sender">SmartDesk Support</div>
+              <div class="bot-bubble">
+                <div class="status-strip dark" style="margin-bottom:0;">
+                  <strong>Notice:</strong> ${escapeHtml(err.message)}
+                </div>
+              </div>
+            </div>
+          </div>
+          `
+        );
+      } finally {
+        sendBtn.disabled = false;
+        scrollStreamBottom();
+      }
+    }
+
+    function appendBotTicketMessage(ticket) {
+      const stream = document.getElementById("chatStream");
+      const isPhysical = ticket.fault_type === "Physical/Hardware";
+      const cardId = `bot-card-${ticket.id}`;
+
+      const stepsHtml = ticket.bot_steps
+        .map(
+          (step, idx) => `
+          <li class="step-item">
+            <span class="step-num">${idx + 1}</span>
+            <span>${escapeHtml(step)}</span>
+          </li>
+        `
+        )
+        .join("");
+
+      const leadCopy = isPhysical
+        ? `This looks like a physical hardware issue that needs hands-on repair. Your ticket <strong>${escapeHtml(ticket.ticket_code)}</strong> has been saved automatically and sent to <strong>${escapeHtml(ticket.assigned_team)}</strong> so a technician can help you.`
+        : `Your ticket <strong>${escapeHtml(ticket.ticket_code)}</strong> has been saved automatically. Try these 3 quick steps right now—and if they don’t solve it, send your ticket straight to <strong>${escapeHtml(ticket.assigned_team)}</strong>:`;
+
+      const actionSection = isPhysical
+        ? `
+          <div class="status-strip dark">
+            <strong>Technician Notified:</strong> Ticket <strong>${escapeHtml(ticket.ticket_code)}</strong> is saved and routed directly to <strong>${escapeHtml(ticket.assigned_team)}</strong>.
+          </div>
+          <div class="chat-actions">
+            <button type="button" class="btn-action-dark" onclick="openPrivilegedView('queues')">View in IT Specialist Queue &rarr;</button>
+          </div>
+        `
+        : `
+          <div class="chat-actions" id="actions-${ticket.id}">
+            <button type="button" class="btn-action-blue" onclick="resolveFromChat(${ticket.id}, '${ticket.ticket_code}')">
+              &#10003; That Fixed It — Close Request
+            </button>
+            <button type="button" class="btn-action-dark" onclick="escalateFromChat(${ticket.id}, '${ticket.ticket_code}', '${escapeHtml(ticket.assigned_team)}')">
+              Still Not Working — Send to IT Specialist
+            </button>
+          </div>
+        `;
+
+      stream.insertAdjacentHTML(
+        "beforeend",
+        `
+        <div class="msg-row assistant" id="${cardId}">
+          <div class="avatar bot-av">AT1</div>
+          <div class="msg-content">
+            <div class="msg-sender">SmartDesk Support &bull; ${escapeHtml(ticket.created_at)}</div>
+            <div class="bot-bubble">
+              <div class="tag-row">
+                <span class="tag tag-id">Ticket: ${escapeHtml(ticket.ticket_code)}</span>
+                <span class="tag ${isPhysical ? "tag-black" : "tag-blue"}">${isPhysical ? "Technician Needed" : "Guided Self-Fix"}</span>
+                <span class="tag tag-outline">${escapeHtml(ticket.category)}</span>
+                <span class="tag tag-blue">Team: ${escapeHtml(ticket.assigned_team)}</span>
+              </div>
+
+              <p class="bot-lead">${leadCopy}</p>
+
+              <ul class="step-list">${stepsHtml}</ul>
+
+              ${actionSection}
+            </div>
+          </div>
+        </div>
+        `
+      );
+      scrollStreamBottom();
+    }
+
+    async function resolveFromChat(ticketId, ticketCode) {
+      const actionBox = document.getElementById(`actions-${ticketId}`);
+      if (actionBox) {
+        actionBox.innerHTML = `<span style="font-size:0.85rem; color:var(--slate-500);">Closing your request...</span>`;
+      }
+      try {
+        const res = await fetch(`/api/tickets/${ticketId}/resolve`, { method: "POST" });
+        if (!res.ok) throw new Error("Failed to close request.");
+        await res.json();
+
+        if (actionBox) {
+          actionBox.innerHTML = `
+            <div class="status-strip blue" style="width:100%; margin-bottom:0;">
+              <strong>Glad that worked!</strong> Ticket <strong>${escapeHtml(ticketCode)}</strong> has been saved as resolved and closed.
+            </div>
+          `;
+        }
+        loadTickets();
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    async function escalateFromChat(ticketId, ticketCode, teamName) {
+      const actionBox = document.getElementById(`actions-${ticketId}`);
+      if (actionBox) {
+        actionBox.innerHTML = `<span style="font-size:0.85rem; color:var(--slate-500);">Sending to ${escapeHtml(teamName)}...</span>`;
+      }
+      try {
+        const res = await fetch(`/api/tickets/${ticketId}/escalate`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            note: "Employee tried all 3 self-service steps; issue persists. Escalated to specialist queue."
+          })
+        });
+        if (!res.ok) throw new Error("Failed to send to IT specialist.");
+        await res.json();
+
+        if (actionBox) {
+          actionBox.innerHTML = `
+            <div class="status-strip dark" style="width:100%; margin-bottom:0;">
+              <strong>Sent to ${escapeHtml(teamName)}:</strong> Ticket <strong>${escapeHtml(ticketCode)}</strong> and the steps you already tried have been forwarded with full tracking preserved.
+            </div>
+          `;
+        }
+        loadTickets();
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    async function resolveTicketFromQueue(ticketId, btnEl) {
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.textContent = "Closing...";
+      }
+      try {
+        const res = await fetch(`/api/tickets/${ticketId}/resolve`, { method: "POST" });
+        if (!res.ok) throw new Error("Failed to mark ticket as resolved.");
+        await res.json();
+        loadTickets();
+      } catch (err) {
+        alert(err.message);
+        if (btnEl) {
+          btnEl.disabled = false;
+          btnEl.textContent = "Mark Resolved";
+        }
+      }
+    }
+
+    function renderTicketItem(ticket, mode) {
+      const isPhysical = ticket.status === "ESCALATED_IMMEDIATE";
+      const accentClass = mode === "resolved" ? "accent-blue" : isPhysical ? "accent-black" : "accent-blue";
+      const statusBadge =
+        mode === "resolved"
+          ? `<span class="tag tag-blue">CLOSED &bull; GLPI 6</span>`
+          : isPhysical
+          ? `<span class="tag tag-black">HARDWARE BYPASS &bull; GLPI 2</span>`
+          : `<span class="tag tag-outline">ESCALATED L2 &bull; GLPI 2</span>`;
+
+      const payloadId = `q-glpi-${ticket.id}`;
+      const noteHtml = ticket.escalation_note
+        ? `<div class="t-note">${escapeHtml(ticket.escalation_note)}</div>`
+        : "";
+
+      const resolveBtnHtml =
+        mode === "escalated"
+          ? `<button type="button" class="btn-tech-resolve" onclick="resolveTicketFromQueue(${ticket.id}, this)">&#10003; Mark Resolved</button>`
+          : "";
+
+      return `
+        <div class="t-item ${accentClass}">
+          <div class="t-top">
+            <div style="display:flex; gap:0.4rem; align-items:center; flex-wrap:wrap;">
+              <span class="tag tag-id">${escapeHtml(ticket.ticket_code)}</span>
+              ${statusBadge}
+              <span class="tag tag-outline">${escapeHtml(ticket.fault_type)}</span>
+            </div>
+            <span class="tag tag-blue">${escapeHtml(ticket.assigned_team)}</span>
+          </div>
+          <div class="t-issue">${escapeHtml(ticket.issue_text)}</div>
+          <div class="t-meta">
+            ${escapeHtml(ticket.user_name)} &bull; ${escapeHtml(ticket.category)} &bull; Priority: ${escapeHtml(ticket.priority)} &bull; ${escapeHtml(ticket.created_at)}
+          </div>
+          ${noteHtml}
+          <div class="t-card-actions">
+            ${resolveBtnHtml}
+            <button type="button" class="btn-json-toggle" onclick="togglePayload('${payloadId}')">
+              { } GLPI Payload
+            </button>
+          </div>
+          <pre class="json-pre" id="${payloadId}">${escapeHtml(JSON.stringify(ticket.glpi_payload, null, 2))}</pre>
+        </div>
+      `;
+    }
+
+    async function loadTickets() {
+      try {
+        const res = await fetch("/api/tickets");
+        const data = await res.json();
+
+        document.getElementById("railTicketCount").textContent = data.metrics.total_tickets;
+        document.getElementById("kpiDeflection").textContent = `${data.metrics.deflection_rate_pct}%`;
+        document.getElementById("kpiAutoResolved").textContent = data.metrics.auto_resolved_count;
+        document.getElementById("kpiEscalated").textContent = data.metrics.escalated_count;
+        document.getElementById("kpiTotal").textContent = data.metrics.total_tickets;
+
+        const escalatedEl = document.getElementById("escalatedList");
+        escalatedEl.innerHTML = data.escalated_queue.length
+          ? data.escalated_queue.map((t) => renderTicketItem(t, "escalated")).join("")
+          : `<p style="color:var(--slate-500); font-size:0.84rem;">No active escalations in queue. Real-time user escalations will appear here immediately.</p>`;
+
+        const resolvedEl = document.getElementById("resolvedList");
+        resolvedEl.innerHTML = data.auto_resolved_log.length
+          ? data.auto_resolved_log.map((t) => renderTicketItem(t, "resolved")).join("")
+          : `<p style="color:var(--slate-500); font-size:0.84rem;">No resolved tickets logged yet. Submit a real-time request in Get IT Help to populate this log.</p>`;
+
+        const apiBox = document.getElementById("apiLiveOutput");
+        if (data.all_tickets.length > 0) {
+          apiBox.textContent = JSON.stringify(data.all_tickets[0].glpi_payload, null, 2);
+        } else {
+          apiBox.textContent = JSON.stringify(GLPI_TEMPLATE_PREVIEW, null, 2);
+        }
+      } catch (err) {
+        console.error("Failed to load tickets:", err);
+      }
+    }
+
+    async function inspectLiveApi() {
+      const box = document.getElementById("apiLiveOutput");
+      box.textContent = "Fetching live /api/tickets response...";
+      try {
+        const res = await fetch("/api/tickets");
+        const data = await res.json();
+        box.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        box.textContent = "Error fetching /api/tickets";
+      }
+    }
+
+    loadTickets();
+  </script>
+</body>
+</html>

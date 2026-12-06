@@ -1,0 +1,7 @@
+venv/
+.env
+*.db
+*.db-shm
+*.db-wal
+__pycache__/
+*.db-shm
